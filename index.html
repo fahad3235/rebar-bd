@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rebar BD — রড হিসাব | Rod quantity calculator for Bangladesh construction</title>
+<meta name="description" content="Offline bilingual EN/বাংলা reinforcement steel (rod) quantity calculator: slabs, beams, columns and footings with project totals and cost estimate in taka.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div>
+      <h1 data-i18n="appTitle">Rebar BD</h1>
+      <p class="tagline" data-i18n="tagline">Rod quantity for slabs, beams, columns &amp; footings — offline, in taka</p>
+    </div>
+    <button id="lang-toggle" class="btn btn-lang" type="button">বাংলা</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-labelledby="weight-heading">
+    <h2 id="weight-heading" data-i18n="weightTable">Bar weight table</h2>
+    <p class="muted" data-i18n="weightNote">Standard unit weight: kg/m = d² / 162.2 (steel density 7850 kg/m³).</p>
+    <table class="weight-table">
+      <thead><tr><th data-i18n="diaCol">Bar dia</th><th data-i18n="weightCol">Weight</th></tr></thead>
+      <tbody id="weight-body"></tbody>
+    </table>
+  </section>
+
+  <section class="card" aria-labelledby="calc-heading">
+    <h2 id="calc-heading">Calculator</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" type="button" data-tab="slab" role="tab" data-i18n="tabSlab">Slab</button>
+      <button class="tab-btn" type="button" data-tab="beam" role="tab" data-i18n="tabBeam">Beam</button>
+      <button class="tab-btn" type="button" data-tab="column" role="tab" data-i18n="tabColumn">Column</button>
+      <button class="tab-btn" type="button" data-tab="footing" role="tab" data-i18n="tabFooting">Footing</button>
+    </div>
+
+    <!-- SLAB -->
+    <div class="calc-panel" id="panel-slab">
+      <form id="slab-form" novalidate>
+        <div class="grid">
+          <label><span data-i18n="length">Length (m)</span><input id="slab-length" type="number" min="0.1" max="100" step="0.01" value="6" required></label>
+          <label><span data-i18n="width">Width (m)</span><input id="slab-width" type="number" min="0.1" max="100" step="0.01" value="4" required></label>
+          <label><span data-i18n="dia">Bar dia (mm)</span>
+            <select id="slab-dia"><option value="8">8</option><option value="10">10</option><option value="12" selected>12</option><option value="16">16</option><option value="20">20</option><option value="25">25</option></select></label>
+          <label><span data-i18n="spacing">Spacing (mm)</span><input id="slab-spacing" type="number" min="50" max="500" step="1" value="150" required></label>
+        </div>
+        <div class="error" id="slab-error" hidden></div>
+        <button class="btn btn-primary" type="submit" data-i18n="calculate">Calculate</button>
+      </form>
+      <div class="result" id="slab-result" hidden></div>
+      <p class="added-note" id="slab-added" hidden></p>
+      <button class="btn" id="slab-add" type="button" data-i18n="addToProject" disabled>Add to project</button>
+    </div>
+
+    <!-- BEAM -->
+    <div class="calc-panel" id="panel-beam" hidden>
+      <form id="beam-form" novalidate>
+        <div class="grid">
+          <label><span data-i18n="length">Length (m)</span><input id="beam-length" type="number" min="0.1" max="100" step="0.01" value="5" required></label>
+          <label><span data-i18n="beamWidth">Beam width (mm)</span><input id="beam-width" type="number" min="100" max="2000" step="1" value="250" required></label>
+          <label><span data-i18n="depth">Depth (mm)</span><input id="beam-depth" type="number" min="150" max="2000" step="1" value="450" required></label>
+          <label><span data-i18n="cover">Clear cover (mm)</span><input id="beam-cover" type="number" min="20" max="75" step="1" value="25" required></label>
+          <label><span data-i18n="topBars">Top bars — count</span><input id="beam-top-count" type="number" min="1" max="20" step="1" value="2" required></label>
+          <label><span data-i18n="topDia">Top bar dia (mm)</span>
+            <select id="beam-top-dia"><option value="8">8</option><option value="10">10</option><option value="12" selected>12</option><option value="16">16</option><option value="20">20</option><option value="25">25</option></select></label>
+          <label><span data-i18n="bottomBars">Bottom bars — count</span><input id="beam-bottom-count" type="number" min="1" max="20" step="1" value="3" required></label>
+          <label><span data-i18n="bottomDia">Bottom bar dia (mm)</span>
+            <select id="beam-bottom-dia"><option value="8">8</option><option value="10">10</option><option value="12">12</option><option value="16" selected>16</option><option value="20">20</option><option value="25">25</option></select></label>
+          <label><span data-i18n="stirrupDia">Stirrup dia (mm)</span>
+            <select id="beam-stirrup-dia"><option value="8" selected>8</option><option value="10">10</option><option value="12">12</option></select></label>
+          <label><span data-i18n="stirrupSpacing">Stirrup spacing (mm)</span><input id="beam-stirrup-spacing" type="number" min="50" max="500" step="1" value="150" required></label>
+        </div>
+        <div class="error" id="beam-error" hidden></div>
+        <button class="btn btn-primary" type="submit" data-i18n="calculate">Calculate</button>
+      </form>
+      <div class="result" id="beam-result" hidden></div>
+      <p class="added-note" id="beam-added" hidden></p>
+      <button class="btn" id="beam-add" type="button" data-i18n="addToProject" disabled>Add to project</button>
+    </div>
+
+    <!-- COLUMN -->
+    <div class="calc-panel" id="panel-column" hidden>
+      <form id="column-form" novalidate>
+        <div class="grid">
+          <label><span data-i18n="height">Height (m)</span><input id="col-height" type="number" min="0.1" max="100" step="0.01" value="3" required></label>
+          <label><span data-i18n="colWidth">Column width (mm)</span><input id="col-width" type="number" min="150" max="2000" step="1" value="300" required></label>
+          <label><span data-i18n="colDepth">Column depth (mm)</span><input id="col-depth" type="number" min="150" max="2000" step="1" value="300" required></label>
+          <label><span data-i18n="cover">Clear cover (mm)</span><input id="col-cover" type="number" min="20" max="75" step="1" value="25" required></label>
+          <label><span data-i18n="mainBars">Main bars — count</span><input id="col-main-count" type="number" min="4" max="50" step="1" value="4" required></label>
+          <label><span data-i18n="mainDia">Main bar dia (mm)</span>
+            <select id="col-main-dia"><option value="8">8</option><option value="10">10</option><option value="12">12</option><option value="16" selected>16</option><option value="20">20</option><option value="25">25</option></select></label>
+          <label><span data-i18n="tieDia">Tie dia (mm)</span>
+            <select id="col-tie-dia"><option value="8" selected>8</option><option value="10">10</option><option value="12">12</option></select></label>
+          <label><span data-i18n="tieSpacing">Tie spacing (mm)</span><input id="col-tie-spacing" type="number" min="50" max="500" step="1" value="150" required></label>
+        </div>
+        <div class="error" id="column-error" hidden></div>
+        <button class="btn btn-primary" type="submit" data-i18n="calculate">Calculate</button>
+      </form>
+      <div class="result" id="column-result" hidden></div>
+      <p class="added-note" id="column-added" hidden></p>
+      <button class="btn" id="column-add" type="button" data-i18n="addToProject" disabled>Add to project</button>
+    </div>
+
+    <!-- FOOTING -->
+    <div class="calc-panel" id="panel-footing" hidden>
+      <form id="footing-form" novalidate>
+        <div class="grid">
+          <label><span data-i18n="side">Side length (m)</span><input id="foot-side" type="number" min="0.1" max="100" step="0.01" value="1.5" required></label>
+          <label><span data-i18n="dia">Bar dia (mm)</span>
+            <select id="foot-dia"><option value="8">8</option><option value="10">10</option><option value="12" selected>12</option><option value="16">16</option><option value="20">20</option><option value="25">25</option></select></label>
+          <label><span data-i18n="spacing">Spacing (mm)</span><input id="foot-spacing" type="number" min="50" max="500" step="1" value="150" required></label>
+          <label><span data-i18n="cover">Clear cover (mm)</span><input id="foot-cover" type="number" min="20" max="100" step="1" value="50" required></label>
+        </div>
+        <div class="error" id="footing-error" hidden></div>
+        <button class="btn btn-primary" type="submit" data-i18n="calculate">Calculate</button>
+      </form>
+      <div class="result" id="footing-result" hidden></div>
+      <p class="added-note" id="footing-added" hidden></p>
+      <button class="btn" id="footing-add" type="button" data-i18n="addToProject" disabled>Add to project</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="project-heading">
+    <h2 id="project-heading" data-i18n="projectTitle">Project estimate</h2>
+    <p class="muted" id="project-empty" data-i18n="noElements">No elements added yet. Calculate a slab, beam, column or footing above and add it.</p>
+    <div id="project-table-wrap" hidden>
+      <table class="project-table">
+        <thead><tr><th data-i18n="nameCol">Element</th><th data-i18n="typeCol">Type</th><th data-i18n="kgCol">Steel (kg)</th><th data-i18n="actionCol"></th></tr></thead>
+        <tbody id="element-list"></tbody>
+      </table>
+    </div>
+    <div class="grid settings-grid">
+      <label><span data-i18n="wastage">Wastage (%)</span><input id="wastage-input" type="number" min="0" max="20" step="0.5" value="5"></label>
+      <label><span data-i18n="price">Price per kg (৳)</span><input id="price-input" type="number" min="0" max="1000" step="1" placeholder="95"></label>
+    </div>
+    <div class="error" id="settings-error" hidden></div>
+    <dl class="totals">
+      <div><dt data-i18n="totalSteel">Total steel</dt><dd id="stat-total">0.00 kg</dd></div>
+      <div><dt data-i18n="wastageKg">Wastage</dt><dd id="stat-wastage">0.00 kg</dd></div>
+      <div><dt data-i18n="grandTotal">Grand total (with wastage)</dt><dd id="stat-grand">0.00 kg</dd></div>
+      <div><dt data-i18n="estCost">Estimated cost</dt><dd id="stat-cost">—</dd></div>
+    </dl>
+    <p class="muted" id="cost-hint" data-i18n="enterPrice">Enter a price per kg to see the cost.</p>
+    <p class="muted demo-note" id="demo-note" hidden><span data-i18n="demoNote">Demo data — replace with your own measurements.</span></p>
+    <div class="btn-row">
+      <button class="btn" id="demo-btn" type="button" data-i18n="loadDemo">Load demo project</button>
+      <button class="btn" id="export-btn" type="button" data-i18n="exportBtn">Export JSON</button>
+      <button class="btn" id="import-btn" type="button" data-i18n="importBtn">Import JSON</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+      <button class="btn btn-danger" id="clear-btn" type="button" data-i18n="clearBtn">Clear all</button>
+    </div>
+    <p class="muted" id="import-msg" hidden></p>
+  </section>
+
+  <footer class="card footer-card">
+    <p data-i18n="disclaimer">Planning estimate only — not a structural design. Bar weight d²/162.2 kg/m; hook 9d, lap 50d, stirrup hook 10d; standard bar length 12 m. Always get reinforcement designed by a licensed structural engineer before building.</p>
+    <p data-i18n="offlineNote">Works fully offline. Your data stays in this browser only.</p>
+  </footer>
+</main>
+
+<script src="js/calc.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
